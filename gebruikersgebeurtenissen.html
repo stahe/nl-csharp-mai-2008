@@ -1,0 +1,1451 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="C# versie 3.0 leren met het .NET 3.5-framework">
+      
+      
+        <meta name="author" content="Serge Tahé">
+      
+      
+        <link rel="canonical" href="https://stahe.github.io/nl-csharp-mai-2008/gebruikersgebeurtenissen.html">
+      
+      
+        <link rel="prev" href="grafische-gebruikersinterfaces-met-c-en-vsnet.html">
+      
+      
+        <link rel="next" href="toegang-tot-de-databases.html">
+      
+      
+        
+      
+      
+      <link rel="icon" href="assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.0">
+    
+    
+      
+        <title>8. Gebruikersgebeurtenissen - C# versie 3.0 leren met het .NET 3.5-framework</title>
+      
+    
+    
+      <link rel="stylesheet" href="assets/stylesheets/main.618322db.min.css">
+      
+        
+        <link rel="stylesheet" href="assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="stylesheets/focus.css">
+    
+      <link rel="stylesheet" href="stylesheets/bidi.css">
+    
+    <script>__md_scope=new URL(".",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-EBZC3JVJNR"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    var siteName = "C# versie 3.0 leren met het .NET 3.5-framework";
+    gtag('config', 'G-EBZC3JVJNR', {
+        'page_title': siteName
+    });
+  </script>
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="blue" data-md-color-accent="purple">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#8-gebruikersgebeurtenissen" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="index.html" title="C# versie 3.0 leren met het .NET 3.5-framework" class="md-header__button md-logo" aria-label="C# versie 3.0 leren met het .NET 3.5-framework" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            C# versie 3.0 leren met het .NET 3.5-framework
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              8. Gebruikersgebeurtenissen
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="blue" data-md-color-accent="purple"  aria-label="Overschakelen naar donkere modus"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Overschakelen naar donkere modus" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="blue" data-md-color-accent="purple"  aria-label="Overschakelen naar lichte modus"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Overschakelen naar lichte modus" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://stahe.github.io/nl-csharp-mai-2008" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+  
+
+<nav class="md-nav md-nav--primary md-nav--integrated" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="index.html" title="C# versie 3.0 leren met het .NET 3.5-framework" class="md-nav__button md-logo" aria-label="C# versie 3.0 leren met het .NET 3.5-framework" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    C# versie 3.0 leren met het .NET 3.5-framework
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://stahe.github.io/nl-csharp-mai-2008" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    WelKom
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="inleiding.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1. Inleiding
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="installatie-van-visual-c-2008.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2. Installatie van Visual C# 2008
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="----de-basis-van-de-taal-c.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3.     De basis van de taal C#
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="klassen-structuren-interfaces.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4. Klassen, structuren, interfaces
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="veelgebruikte-klassen-van-net.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    5. Veelgebruikte klassen van .NET
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="drielaagse-architecturen.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    6. Drielaagse architecturen
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="grafische-gebruikersinterfaces-met-c-en-vsnet.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    7. Grafische gebruikersinterfaces met C# en VS.NET
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    8. Gebruikersgebeurtenissen
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="gebruikersgebeurtenissen.html" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    8. Gebruikersgebeurtenissen
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#81-vooraf-gedefinieerde-delegate-objecten" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.1. Vooraf gedefinieerde delegate-objecten
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#82-delegate-objecten-definieren" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.2. Delegate-objecten definiëren
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#83-delegates-of-interfaces" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.3. Delegates of interfaces?
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#84-gebeurtenisbeheer" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.4. Gebeurtenisbeheer
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="toegang-tot-de-databases.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    9. Toegang tot de databases
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="uitvoeringsthreads.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    10. Uitvoeringsthreads
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="internetprogrammering.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    11. Internetprogrammering
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="webservices.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    12. Webservices
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="wordt-vervolgd.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    13. Wordt vervolgd…
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="bijlagen.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    14. Bijlagen
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<p><span id="refheading10401571168783983" name="refheading10401571168783983" class="odt-bookmark-anchor"></span></p>
+<h1 id="8-gebruikersgebeurtenissen">8. <span style="color: #365f91">Gebruikersgebeurtenissen</span></h1>
+<p>In het vorige hoofdstuk hebben we het begrip gebeurtenissen in verband met formuliercomponenten besproken. We gaan nu bekijken hoe we gebeurtenissen in onze eigen klassen kunnen aanmaken.</p>
+<p><span id="refheading10401591168783983" name="refheading10401591168783983" class="odt-bookmark-anchor"></span></p>
+<h2 id="81-vooraf-gedefinieerde-delegate-objecten">8.1. <span style="color: #4f81bd">Vooraf gedefinieerde delegate-objecten</span></h2>
+<p>Het begrip <em>delegate</em> is in het vorige hoofdstuk al aan bod gekomen, maar toen werd het slechts kort behandeld. Toen we keken hoe de gebeurtenishandlers van formuliercomponenten werden gedeclareerd, kwamen we code tegen die vergelijkbaar was met het volgende:</p>
+<div class="odt-code-rich" data-linenums="false" style="counter-reset: odtline 0;"><pre><code class="language-text">
+<span class="odt-code-line"><span class="odt-code-line-content">            <span style="color:#0000ff">this</span>.buttonAfficher.Click += <span style="color:#0000ff">new</span> System.<span style="color:#2b91af">EventHandler</span>(<span style="color:#0000ff">this</span>.buttonAfficher_Click);</span></span>
+</code></pre></div>
+
+<p>waarbij <em>buttonAfficher</em> een component was van het type [Button]. Deze klasse heeft een veld <strong>Click dat</strong> als volgt is gedefinieerd:</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000006D600000361A5C9640D.png" width="525" height="260" style="display:inline-block; margin:4px;width:13.891cm;height:6.87cm;" class="odt-zoomable" data-zoom-src="images/10000000000006D600000361A5C9640D.png" /></td></tr></table>
+
+<ul>
+  <li>[1]: de klasse [Button]
+  </li>
+  <li>[2]: de bijbehorende gebeurtenissen
+  </li>
+  <li>[3,4]: de gebeurtenis <i>Click</i>
+  </li>
+  <li>[5]: de declaratie van de gebeurtenis [Control.Click] [4].
+    <ul>
+      <li><i>EventHandler </i>is een prototype (een model) van een methode die <b>een delegate</b> wordt genoemd.
+      </li>
+      <li><i>event </i>is een sleutelwoord dat de functionaliteit van <i>delegate en </i><b>EventHandler </b>beperkt: een object <i>delegate </i>heeft meer functionaliteiten dan een object <i>event</i>.
+      </li>
+    </ul>
+  </li>
+</ul>
+
+<p>De <em>delegate</em> <strong>EventHandler</strong> is als volgt gedefinieerd:</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000001AE0000013BDE4AB081.png" width="301" height="220" style="display:inline-block; margin:4px;width:7.96cm;height:5.83cm;" class="odt-zoomable" data-zoom-src="images/10000000000001AE0000013BDE4AB081.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;">&nbsp;</td></tr></table>
+
+<p>Het object <em>delegate</em> <strong>EventHandler</strong> verwijst naar een methodemodel:</p>
+<ul>
+  <li>met als eerste parameter een <b>Object-</b>type
+  </li>
+  <li>met als tweede parameter het type <b>EventArgs</b>
+  </li>
+  <li>die geen resultaat oplevert
+  </li>
+</ul>
+
+<p>Een methode die overeenkomt met het door <em>EventHandler</em> gedefinieerde model zou er als volgt uit kunnen zien:</p>
+<div class="odt-code-rich" data-linenums="false" style="counter-reset: odtline 0;"><pre><code class="language-csharp">
+<span class="odt-code-line"><span class="odt-code-line-content">        <span style="color:#0000ff">private</span> <span style="color:#0000ff">void</span> buttonAfficher_Click(<span style="color:#0000ff">object</span> sender, <span style="color:#2b91af">EventArgs</span> e);</span></span>
+</code></pre></div>
+
+<p>Om een object van het type <em>EventHandler</em> aan te maken, gaat men als volgt te werk:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>EventHandler evtHandler=new EventHandler(méthode correspondant au prototype  défini par le type EventHandler);
+</code></pre></div>
+<p>Zo kan men schrijven:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>EventHandler evtHandler=new EventHandler(buttonAfficher_Click);
+</code></pre></div>
+<p>Een variabele van het type <em>delegate</em> is in feite een lijst met verwijzingen naar methoden die overeenkomen met het model van <em>delegate</em>. Om een nieuwe methode <em>M</em> toe te voegen aan de bovenstaande variabele <em>evtHandler</em>, gebruiken we de volgende syntaxis:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>evtHandler+=new EvtHandler(M);
+</code></pre></div>
+<p>De notatie += kan worden gebruikt, zelfs als <em>evtHandler</em> een lege lijst is.</p>
+<p>De instructie:</p>
+<div class="odt-code-rich" data-linenums="false" style="counter-reset: odtline 0;"><pre><code class="language-text">
+<span class="odt-code-line"><span class="odt-code-line-content">            <span style="color:#0000ff">this</span>.buttonAfficher.Click += <span style="color:#0000ff">new</span> System.<span style="color:#2b91af">EventHandler</span>(<span style="color:#0000ff">this</span>.buttonAfficher_Click);</span></span>
+</code></pre></div>
+
+<p>voegt een methode van het type <em>EventHandler</em> toe aan de lijst met methoden van de gebeurtenis <em>buttonAfficher.Click</em>. Wanneer de gebeurtenis <em>Click</em> op de component buttonAfficher plaatsvindt, voert VB de instructie uit:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>            buttonAfficher.Click(source, evt);
+</code></pre></div>
+<p>waarbij:</p>
+<ul>
+  <li><i>source </i>de component van het type <i>object</i> is die de gebeurtenis
+  </li>
+  <li><i>evt </i>van het type <i>EventArgs </i>en bevat geen informatie
+  </li>
+</ul>
+
+<p>Alle ondertekeningsmethoden <em>void M(object,EventArgs)</em> die aan de gebeurtenis <em>Click</em> zijn gekoppeld via:</p>
+<div class="odt-code-rich" data-linenums="false" style="counter-reset: odtline 0;"><pre><code class="language-text">
+<span class="odt-code-line"><span class="odt-code-line-content">            <span style="color:#0000ff">this</span>.buttonAfficher.Click += <span style="color:#0000ff">new</span> System.<span style="color:#2b91af">EventHandler</span>(M);</span></span>
+</code></pre></div>
+
+<p>worden aangeroepen met de parameters (<em>source</em>, <em>evt</em>) die door VB zijn doorgegeven.</p>
+<p><span id="refheading10401611168783983" name="refheading10401611168783983" class="odt-bookmark-anchor"></span></p>
+<h2 id="82-delegate-objecten-definieren">8.2. <span style="color: #4f81bd">Delegate-objecten definiëren</span></h2>
+<p>De instructie</p>
+<div class="odt-code-rich" data-linenums="false" style="counter-reset: odtline 0;"><pre><code class="language-text">
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#0000ff">public</span> <span style="color:#0000ff">delegate</span> <span style="color:#0000ff">int</span> Opération(<span style="color:#0000ff">int</span> n1, <span style="color:#0000ff">int</span> n2);</span></span>
+</code></pre></div>
+
+<p>definieert een type met de naam <em>Opération</em> dat een functieprototype vertegenwoordigt dat twee gehele getallen accepteert en een geheel getal retourneert. Het is het sleutelwoord <em>delegate</em> dat van <em>Opération</em> een definitie van een functieprototype maakt.</p>
+<p>Een variabele <em>op</em> van het type <em>Opération</em> zal dienen om een lijst met functies op te slaan die overeenkomen met het prototype <em>Opération</em>:</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div markdown="block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>int f1(int,int)
+</code></pre></div>
+</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div markdown="block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>int f2(int,int)
+</code></pre></div>
+</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div markdown="block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>...
+<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>int fn(int,int)
+</code></pre></div>
+</div></td></tr></table>
+
+<p>Het opslaan van een methode <em>fi</em> in de variabele <em>op</em> gebeurt met <em>op=new Operatie(fi)</em> of, eenvoudiger, met <em>op=fi.</em> Om een methode <em>fj</em> toe te voegen aan de lijst met reeds opgeslagen functies, schrijft men <em>op+= fj</em>. Om een reeds opgeslagen methode <em>fk</em> te verwijderen, schrijft men <em>op-=fk</em>. Als we in ons voorbeeld <em>n=op(n1,n2)</em> typen, worden alle methoden die zijn opgeslagen in de variabele <em>op</em> uitgevoerd met de parameters <em>n1</em> en <em>n2</em>. Het opgehaalde resultaat <em>n</em> is dat van de laatst uitgevoerde methode. Het is niet mogelijk om de resultaten van alle methoden te verkrijgen. Om deze reden leveren methoden, wanneer ze in een gedelegeerde functie worden opgeslagen, meestal een resultaat van het type <em>void</em> op.</p>
+<p>Laten we het volgende voorbeeld eens bekijken:</p>
+<div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-csharp">
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#0000ff">using</span> System;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#0000ff">namespace</span> Chap6 {</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#0000ff">class</span> <span style="color:#2b91af">Class1</span> {</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        // definitie van een functieprototype</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        // neemt 2 gehele getallen als parameter en retourneert een geheel getal</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        <span style="color:#0000ff">public</span> <span style="color:#0000ff">delegate</span> <span style="color:#0000ff">int</span> Opération(<span style="color:#0000ff">int</span> n1, <span style="color:#0000ff">int</span> n2);</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        // twee instantiemethoden die overeenkomen met het prototype</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        <span style="color:#0000ff">public</span> <span style="color:#0000ff">int</span> Ajouter(<span style="color:#0000ff">int</span> n1, <span style="color:#0000ff">int</span> n2) {</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">            <span style="color:#2b91af">Console</span>.WriteLine(<span style="color:#a31515">&quot;Ajouter(&quot;</span> + n1 + <span style="color:#a31515">&quot;,&quot;</span> + n2 + <span style="color:#a31515">&quot;)&quot;</span>);</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">            <span style="color:#0000ff">return</span> n1 + n2;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        }//toevoegen</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        <span style="color:#0000ff">public</span> <span style="color:#0000ff">int</span> Soustraire(<span style="color:#0000ff">int</span> n1, <span style="color:#0000ff">int</span> n2) {</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">            <span style="color:#2b91af">Console</span>.WriteLine(<span style="color:#a31515">&quot;Soustraire(&quot;</span> + n1 + <span style="color:#a31515">&quot;,&quot;</span> + n2 + <span style="color:#a31515">&quot;)&quot;</span>);</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">            <span style="color:#0000ff">return</span> n1 - n2;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        }//aftrekken</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        // een statische methode die overeenkomt met het prototype</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        <span style="color:#0000ff">public</span> <span style="color:#0000ff">static</span> <span style="color:#0000ff">int</span> Augmenter(<span style="color:#0000ff">int</span> n1, <span style="color:#0000ff">int</span> n2) {</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">            <span style="color:#2b91af">Console</span>.WriteLine(<span style="color:#a31515">&quot;Augmenter(&quot;</span> + n1 + <span style="color:#a31515">&quot;,&quot;</span> + n2 + <span style="color:#a31515">&quot;)&quot;</span>);</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">            <span style="color:#0000ff">return</span> n1 + 2 * n2;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        }//verhogen</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        <span style="color:#0000ff">static</span> <span style="color:#0000ff">void</span> Main(<span style="color:#0000ff">string</span>[] args) {</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">            // we definiëren een object van het type ‘operatie’ om daar functies in op te slaan</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">            // we registreren de statische functie verhogen</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">            Opération op = Augmenter;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">            // de delegate wordt uitgevoerd</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">            <span style="color:#0000ff">int</span> n = op(4, 7);</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">            <span style="color:#2b91af">Console</span>.WriteLine(<span style="color:#a31515">&quot;n=&quot;</span> + n);</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">            // aanmaken van een object c1 van het type class1</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">            <span style="color:#2b91af">Class1</span> c1 = <span style="color:#0000ff">new</span> <span style="color:#2b91af">Class1</span>();</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">            // de methode ‘toevoegen’ van c1 wordt in de delegate geregistreerd</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">            op = c1.Ajouter;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">            // het delegatieobject wordt uitgevoerd</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">            n = op(2, 3);</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">            <span style="color:#2b91af">Console</span>.WriteLine(<span style="color:#a31515">&quot;n=&quot;</span> + n);</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">            // de methode &#x27;aftrekken&#x27; van c1 wordt in de delegatie opgeslagen</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">            op = c1.Soustraire;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">            n = op(2, 3);</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">            <span style="color:#2b91af">Console</span>.WriteLine(<span style="color:#a31515">&quot;n=&quot;</span> + n);</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">            //twee functies worden in de delegate opgeslagen</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">            op = c1.Ajouter;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">            op += c1.Soustraire;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">            // uitvoering van het gedelegeerde object</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">            op(0, 0);</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">            // een functie uit het delegatieobject verwijderen</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">            op -= c1.Soustraire;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">            // de delegatie wordt uitgevoerd</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">            op(1, 1);</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        }</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    }</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">}</span></span>
+</code></pre></div>
+
+<ul>
+  <li>regel 3: definieert een klasse <i>Class1</i>.
+  </li>
+  <li>regel 6: definitie van <i>delegate Opération</i>: een prototype van methoden die twee parameters van het type <i>int</i> accepteren en een resultaat van het type <i>int</i> retourneren
+  </li>
+  <li>regels 9-12: de instantiemethode <i>Ajouter </i>heeft de handtekening van de <i>delegate Opération</i>.
+  </li>
+  <li>regels 14-17: de instantiemethode <i>Soustraire </i>heeft de handtekening van de <i>delegate Opération</i>.
+  </li>
+  <li>regels 20-23: de <b>klassemethode </b><i>Augmenter </i>heeft de handtekening van de <i>delegate Opération</i>.
+  </li>
+  <li>regel 25: de methode <i>Main </i>wordt uitgevoerd
+  </li>
+  <li>regel 20: de variabele <i>op </i>is van het type <i>delegate Opération</i>. Deze zal een lijst bevatten van methoden met de signatuur van het type <i>delegate Opération. </i>Er wordt een eerste methodereferentie aan toegewezen, namelijk die naar de statische methode <i>Class1.Augmenter</i>.
+  </li>
+  <li>regel 31: <i>delegate op </i>wordt uitgevoerd: alle methoden waarnaar door <i>op</i> wordt verwezen, zullen worden uitgevoerd. Dit gebeurt met de parameters die zijn doorgegeven aan <i>delegate en op.. </i>Hier wordt alleen de statische methode <i>Class1.Augmenter </i>uitgevoerd.
+  </li>
+  <li>regel 35: er wordt een instantie <i>c1 </i>van de klasse <i>Class1 </i>aangemaakt.
+  </li>
+  <li>regel 37: de instantiemethode <i>c1.Ajouter </i>wordt toegewezen aan <i>de delegate op</i>. <i>Augmenter </i>was een statische methode, <i>Ajouter </i>is een instantiemethode. We wilden laten zien dat dit niet van belang was.
+  </li>
+  <li>regel 39: de methode <i>delegate op </i>wordt uitgevoerd: de methode <i>Ajouter </i>wordt uitgevoerd met de parameters die zijn doorgegeven aan <i>delegate op</i>.
+  </li>
+  <li>regel 42: we doen hetzelfde met de instantiemethode <i>Soustraire</i>.
+  </li>
+  <li>regels 46-47: de methoden <i>Ajouter </i>en <i>Soustraire </i>worden in de methoden <i>delegate en op </i>geplaatst.
+  </li>
+  <li>regel 49: de <i>delegate op </i>wordt uitgevoerd: de twee methoden <i>Ajouter </i>en <i>Soustraire </i>worden uitgevoerd met de parameters die zijn doorgegeven aan <i>delegate en op</i>.
+  </li>
+  <li>regel 51: de methode <i>Soustraire </i>wordt verwijderd uit <i>delegate op</i>.
+  </li>
+  <li>regel 53: de <i>delegate op </i>wordt uitgevoerd: de resterende methode <i>Ajouter </i>wordt nu uitgevoerd.
+  </li>
+</ul>
+
+<p>De resultaten van de uitvoering zijn als volgt:</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-7-1">1</a></span>
+<span class="normal"><a href="#__codelineno-7-2">2</a></span>
+<span class="normal"><a href="#__codelineno-7-3">3</a></span>
+<span class="normal"><a href="#__codelineno-7-4">4</a></span>
+<span class="normal"><a href="#__codelineno-7-5">5</a></span>
+<span class="normal"><a href="#__codelineno-7-6">6</a></span>
+<span class="normal"><a href="#__codelineno-7-7">7</a></span>
+<span class="normal"><a href="#__codelineno-7-8">8</a></span>
+<span class="normal"><a href="#__codelineno-7-9">9</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1"></a>Augmenter(4,7)
+<a id="__codelineno-7-2" name="__codelineno-7-2"></a>n=18
+<a id="__codelineno-7-3" name="__codelineno-7-3"></a>Ajouter(2,3)
+<a id="__codelineno-7-4" name="__codelineno-7-4"></a>n=5
+<a id="__codelineno-7-5" name="__codelineno-7-5"></a>Soustraire(2,3)
+<a id="__codelineno-7-6" name="__codelineno-7-6"></a>n=-1
+<a id="__codelineno-7-7" name="__codelineno-7-7"></a>Ajouter(0,0)
+<a id="__codelineno-7-8" name="__codelineno-7-8"></a>Soustraire(0,0)
+<a id="__codelineno-7-9" name="__codelineno-7-9"></a>Ajouter(1,1)
+</code></pre></div></td></tr></table></div>
+<p><span id="refheading10401631168783983" name="refheading10401631168783983" class="odt-bookmark-anchor"></span></p>
+<h2 id="83-delegates-of-interfaces">8.3. <span style="color: #4f81bd">Delegates of interfaces?</span></h2>
+<p>De begrippen <em>delegates</em> en interfaces lijken misschien vrij dicht bij elkaar te liggen en men kan zich afvragen wat precies de verschillen tussen deze twee begrippen zijn. Laten we het volgende voorbeeld nemen, dat dicht bij een eerder bestudeerd voorbeeld ligt:</p>
+<div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-csharp">
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#0000ff">using</span> System;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#0000ff">namespace</span> Chap6 {</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#0000ff">class</span> <span style="color:#2b91af">Program1</span> {</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        // definitie van een functieprototype</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        // neemt 2 gehele getallen als parameter en retourneert een geheel getal</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        <span style="color:#0000ff">public</span> <span style="color:#0000ff">delegate</span> <span style="color:#0000ff">int</span> <span style="color:#2b91af">Opération</span>(<span style="color:#0000ff">int</span> n1, <span style="color:#0000ff">int</span> n2);</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        // twee instantiemethoden die overeenkomen met het prototype</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        <span style="color:#0000ff">public</span> <span style="color:#0000ff">static</span> <span style="color:#0000ff">int</span> Ajouter(<span style="color:#0000ff">int</span> n1, <span style="color:#0000ff">int</span> n2) {</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">            <span style="color:#2b91af">Console</span>.WriteLine(<span style="color:#a31515">&quot;Ajouter(&quot;</span> + n1 + <span style="color:#a31515">&quot;,&quot;</span> + n2 + <span style="color:#a31515">&quot;)&quot;</span>);</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">            <span style="color:#0000ff">return</span> n1 + n2;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        }//toevoegen</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        <span style="color:#0000ff">public</span> <span style="color:#0000ff">static</span> <span style="color:#0000ff">int</span> Soustraire(<span style="color:#0000ff">int</span> n1, <span style="color:#0000ff">int</span> n2) {</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">            <span style="color:#2b91af">Console</span>.WriteLine(<span style="color:#a31515">&quot;Soustraire(&quot;</span> + n1 + <span style="color:#a31515">&quot;,&quot;</span> + n2 + <span style="color:#a31515">&quot;)&quot;</span>);</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">            <span style="color:#0000ff">return</span> n1 - n2;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        }//aftrekken</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        // Uitvoering van een delegate</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        <span style="color:#0000ff">public</span> <span style="color:#0000ff">static</span> <span style="color:#0000ff">int</span> Execute(<span style="color:#2b91af">Opération</span> op, <span style="color:#0000ff">int</span> n1, <span style="color:#0000ff">int</span> n2){</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">            <span style="color:#0000ff">return</span> op(n1, n2);</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        }</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        <span style="color:#0000ff">static</span> <span style="color:#0000ff">void</span> Main(<span style="color:#0000ff">string</span>[] args) {</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">            // uitvoering van de delegatie ‘Toevoegen’</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">            <span style="color:#2b91af">Console</span>.WriteLine(Execute(Ajouter, 2, 3));</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">            // uitvoering van de delegatie Aftrekken</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">            <span style="color:#2b91af">Console</span>.WriteLine(Execute(Soustraire, 2, 3));</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">            // uitvoering van een multicast-delegate</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">            <span style="color:#2b91af">Opération</span> op = Ajouter;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">            op += Soustraire;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">            <span style="color:#2b91af">Console</span>.WriteLine(Execute(op, 2, 3));</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">            // Een functie uit de delegatie verwijderen</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">            op -= Soustraire;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">            // de delegatie wordt uitgevoerd</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">            <span style="color:#2b91af">Console</span>.WriteLine(Execute(op, 2, 3));</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        }</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    }</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">}</span></span>
+</code></pre></div>
+
+<p>Op regel 20 verwacht de methode <em>Execute</em> een verwijzing naar een object van het type <em>delegate Opération</em>, gedefinieerd op regel 6. Hierdoor kunnen verschillende methoden (regels 26, 28, 32 en 36) worden doorgegeven aan de methode <em>Execute</em>. Deze eigenschap van polymorfisme kan ook worden bereikt met een interface:</p>
+<div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-csharp">
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#0000ff">using</span> System;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#0000ff">namespace</span> Chap6 {</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    // interface IOperation</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#0000ff">public</span> <span style="color:#0000ff">interface</span> <span style="color:#2b91af">IOperation</span> {</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        <span style="color:#0000ff">int</span> operation(<span style="color:#0000ff">int</span> n1, <span style="color:#0000ff">int</span> n2);</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    }</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    // klasse Toevoegen</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#0000ff">public</span> <span style="color:#0000ff">class</span> <span style="color:#2b91af">Ajouter</span> : <span style="color:#2b91af">IOperation</span> {</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        <span style="color:#0000ff">public</span> <span style="color:#0000ff">int</span> operation(<span style="color:#0000ff">int</span> n1, <span style="color:#0000ff">int</span> n2) {</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">            <span style="color:#2b91af">Console</span>.WriteLine(<span style="color:#a31515">&quot;Ajouter(&quot;</span> + n1 + <span style="color:#a31515">&quot;,&quot;</span> + n2 + <span style="color:#a31515">&quot;)&quot;</span>);</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">            <span style="color:#0000ff">return</span> n1 + n2;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        }</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    }</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    // klasse Aftrekken</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#0000ff">public</span> <span style="color:#0000ff">class</span> <span style="color:#2b91af">Soustraire</span> : <span style="color:#2b91af">IOperation</span> {</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        <span style="color:#0000ff">public</span> <span style="color:#0000ff">int</span> operation(<span style="color:#0000ff">int</span> n1, <span style="color:#0000ff">int</span> n2) {</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">            <span style="color:#2b91af">Console</span>.WriteLine(<span style="color:#a31515">&quot;Soustraire(&quot;</span> + n1 + <span style="color:#a31515">&quot;,&quot;</span> + n2 + <span style="color:#a31515">&quot;)&quot;</span>);</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">            <span style="color:#0000ff">return</span> n1 - n2;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        }</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    }</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    // testklasse</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#0000ff">public</span> <span style="color:#0000ff">static</span> <span style="color:#0000ff">class</span> <span style="color:#2b91af">Program2</span> {</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        // Uitvoering van de enige methode van de interface IOperation</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        <span style="color:#0000ff">public</span> <span style="color:#0000ff">static</span> <span style="color:#0000ff">int</span> Execute(<span style="color:#2b91af">IOperation</span> op, <span style="color:#0000ff">int</span> n1, <span style="color:#0000ff">int</span> n2) {</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">            <span style="color:#0000ff">return</span> op.operation(n1, n2);</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        }</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        <span style="color:#0000ff">public</span> <span style="color:#0000ff">static</span> <span style="color:#0000ff">void</span> Main() {</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">            // uitvoering van de delegatie &#x27;Toevoegen&#x27;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">            <span style="color:#2b91af">Console</span>.WriteLine(Execute(<span style="color:#0000ff">new</span> <span style="color:#2b91af">Ajouter</span>(), 2, 3));</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">            // uitvoering van de delegatie &#x27;Aftrekken&#x27;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">            <span style="color:#2b91af">Console</span>.WriteLine(Execute(<span style="color:#0000ff">new</span> <span style="color:#2b91af">Soustraire</span>(), 2, 3));</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        }</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    }</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">}</span></span>
+</code></pre></div>
+
+<ul>
+  <li>regels 6-8: de interface [IOperation] definieert een methode <i>operation</i>.
+  </li>
+  <li>regels 11-16 en 19-24: de klassen [Ajouter] en [Soustraire] implementeren de interface [IOperation].
+  </li>
+  <li>regels 29-31: de methode <i>Execute, </i>waarvan de eerste parameter van het type van de interface <i>IOperation</i> is. De methode <i>Execute </i>ontvangt achtereenvolgens als eerste parameter een instantie van de klasse <i>Ajouter</i> en vervolgens een instantie van de klasse <i>Soustraire</i>.
+  </li>
+</ul>
+
+<p>Hier zien we duidelijk het polymorfe karakter terug dat de parameter van het type <em>delegate</em> in het vorige voorbeeld had. De twee voorbeelden laten tegelijkertijd de verschillen tussen deze twee begrippen zien.</p>
+<p>De typen <em>delegate</em> en <em>interface</em> zijn onderling uitwisselbaar </p>
+<ul>
+  <li>als de interface slechts één methode heeft. Het type <i>delegate </i>is namelijk een omhulling voor één enkele methode, terwijl de interface zelf meerdere methoden kan definiëren.
+  </li>
+  <li>als het multicast-aspect van <i>delegate </i>niet wordt gebruikt. Dit multicast-concept bestaat namelijk niet in de interface.
+  </li>
+</ul>
+
+<p>Als aan deze twee voorwaarden is voldaan, kan er worden gekozen tussen de volgende twee handtekeningen voor de methode <em>Execute</em>:</p>
+<div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-text">
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#0000ff">int</span> Execute(<span style="color:#2b91af">IOperation</span> op, <span style="color:#0000ff">int</span> n1, <span style="color:#0000ff">int</span> n2)</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#0000ff">int</span> Execute(<span style="color:#2b91af">Opération</span> op, <span style="color:#0000ff">int</span> n1, <span style="color:#0000ff">int</span> n2)</span></span>
+</code></pre></div>
+
+<p>De tweede, die gebruikmaakt van de <em>delegate</em>, kan flexibeler in het gebruik zijn. In de eerste signatuur moet de eerste parameter van de methode namelijk de interface <em>IOperation</em> implementeren. Dit betekent dat er een klasse moet worden aangemaakt om de methode te definiëren die als eerste parameter aan de methode <em>Execute</em> moet worden doorgegeven. Bij de tweede signatuur volstaat elke bestaande methode met de juiste signatuur. Er hoeft geen extra constructie te worden gemaakt.</p>
+<p><span id="refheading10401651168783983" name="refheading10401651168783983" class="odt-bookmark-anchor"></span></p>
+<h2 id="84-gebeurtenisbeheer">8.4. <span style="color: #4f81bd">Gebeurtenisbeheer</span></h2>
+<p><em>delegate-</em>objecten kunnen worden gebruikt om gebeurtenissen te definiëren. Een klasse <em>C1</em> kan een gebeurtenis <em>evt</em> als volgt definiëren:</p>
+<ul>
+  <li>een type <i>delegate </i>wordt gedefinieerd binnen of buiten de klasse C1:
+  </li>
+</ul>
+
+<div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>delegate TResult Evt(T1 param1, T2 param2, ...);
+</code></pre></div>
+<ul>
+  <li>de klasse <i>C1 </i>definieert een veld van het type <i>delegate Evt</i>:
+  </li>
+</ul>
+
+<div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>public Evt Evt1;
+</code></pre></div>
+<ul>
+  <li>wanneer een instantie <i>c1 </i>van de klasse <i>C1 </i>een gebeurtenis wil melden, voert deze zijn <i>delegate Evt1 </i>uit door de parameters door te geven die zijn gedefinieerd door de <i>delegate Evt</i>. Alle methoden die zijn geregistreerd in de <i>delegate Evt1 </i>worden dan met deze parameters uitgevoerd. Men kan zeggen dat ze op de hoogte zijn gebracht van de gebeurtenis <i>Evt1</i>.
+  </li>
+  <li>Als een <i>c2</i>-object dat gebruikmaakt van een <i>c1-object </i>op de hoogte wil worden gesteld van het optreden van de gebeurtenis <i>Evt1 </i>op het <i>c1-object</i>, dan registreert het een van zijn methoden, c2.M, in het gedelegeerde object c1.Evt1 van het object <i>c1.. </i>Zo wordt zijn methode c2.M telkens uitgevoerd wanneer degebeurtenis <i>Evt1 </i>zich voordoet op het object <i>c1</i>. Hij kan zich ook uitschrijven wanneer hij niet langer op de hoogte wil worden gebracht van de gebeurtenis.
+  </li>
+  <li>Aangezien het gedelegeerde object c1.Evt1 meerdere methoden kan registreren, zullen verschillende objecten <i>ci </i>zich bij de delegatie c1.Evt1 kunnen registreren om op de hoogte te worden gesteld van de gebeurtenis <i>Evt1 </i>op <i>c1</i>.
+  </li>
+</ul>
+
+<p>In dit scenario hebben we:</p>
+<ul>
+  <li>een klasse die een gebeurtenis signaleert
+  </li>
+  <li>klassen die over deze gebeurtenis worden geïnformeerd. Men zegt dat ze zich op de gebeurtenis abonneren.
+  </li>
+  <li>een type <i>delegate </i>dat de signatuur definieert van de methoden die over de gebeurtenis worden geïnformeerd
+  </li>
+</ul>
+
+<p>Het .NET-framework definieert:</p>
+<ul>
+  <li>een standaardhandtekening van <i>de delegate </i>voor een gebeurtenis
+  </li>
+</ul>
+
+<div class="highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="k">public</span><span class="w"> </span><span class="k">delegate</span><span class="w"> </span><span class="k">void</span><span class="w"> </span><span class="nf">MyEventHandler</span><span class="p">(</span><span class="kt">object</span><span class="w"> </span><span class="n">source</span><span class="p">,</span><span class="w"> </span><span class="n">EventArgs</span><span class="w"> </span><span class="n">evtInfo</span><span class="p">);</span>
+</code></pre></div>
+<ul>
+  <li><i>source</i>: het object dat de gebeurtenis heeft gemeld
+  </li>
+  <li><i>evtInfo</i>: een object van het type <i>EventArgs </i>of een daarvan afgeleid object dat informatie over de gebeurtenis verstrekt
+  </li>
+  <li>de naam van <i>het delegate-object </i>moet eindigen op <i>EventHandler</i>
+  </li>
+</ul>
+
+<ul>
+  <li>een standaardmanier om een gebeurtenis van het type <i>MyEventHandler </i>in een klasse te declareren:
+  </li>
+</ul>
+
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-11-1">1</a></span>
+<span class="normal"><a href="#__codelineno-11-2">2</a></span>
+<span class="normal"><a href="#__codelineno-11-3">3</a></span>
+<span class="normal"><a href="#__codelineno-11-4">4</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1"></a>public Class C1{
+<a id="__codelineno-11-2" name="__codelineno-11-2"></a>    public event MyEventHandler Evt1;
+<a id="__codelineno-11-3" name="__codelineno-11-3"></a>...
+<a id="__codelineno-11-4" name="__codelineno-11-4"></a>}
+</code></pre></div></td></tr></table></div>
+<p>Het veld <em>Evt1</em> is van het type <em>delegate</em>. Het sleutelwoord <em>event</em> is bedoeld om de bewerkingen die erop kunnen worden uitgevoerd te beperken:</p>
+<ul>
+  <li>van buiten de klasse <i>C1 </i>zijn alleen de bewerkingen += en -= mogelijk. Dit voorkomt dat (bijvoorbeeld door een fout van de ontwikkelaar) de methoden die op de gebeurtenis zijn geabonneerd, worden verwijderd. Men kan zich eenvoudig abonneren (+=) of afmelden (-=) voor de gebeurtenis.
+  </li>
+  <li>Alleen een instantie van het type <i>C1 </i>kan de aanroep <i>Evt1(source,evtInfo) </i>uitvoeren, die de uitvoering van de methoden die op de gebeurtenis <i>Evt1.</i> zijn geabonneerd, in gang zet
+  </li>
+</ul>
+
+<p>Het .NET-framework biedt een generieke methode die voldoet aan de handtekening van de <em>delegate</em> van een gebeurtenis:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="k">public</span><span class="w"> </span><span class="k">delegate</span><span class="w"> </span><span class="k">void</span><span class="w"> </span><span class="n">EventHandler</span><span class="o">&lt;</span><span class="n">TEventArgs</span><span class="o">&gt;</span><span class="p">(</span><span class="kt">object</span><span class="w"> </span><span class="n">source</span><span class="p">,</span><span class="w"> </span><span class="n">TEventArgs</span><span class="w"> </span><span class="n">evtInfo</span><span class="p">)</span><span class="w"> </span><span class="k">where</span><span class="w"> </span><span class="n">TEventArgs</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">EventArgs</span>
+</code></pre></div>
+<ul>
+  <li>de <i>delegate EventHandler </i>maakt gebruik van het generieke type <i>TEventArgs, </i>dat het type is van zijn tweede parameter
+  </li>
+  <li>het type <i>TEventArgs </i>moet zijn afgeleid van het type <i>EventsArgs </i>(<i>waarbij TEventArgs: EventArgs</i>)
+  </li>
+</ul>
+
+<p>Met dit generieke <em>type delegate</em> volgt de declaratie van een gebeurtenis <em>X</em> in klasse C het volgende aanbevolen schema:</p>
+<ul>
+  <li>definieer een type <i>XEventArgs, </i>afgeleid van <i>EventArgs, </i>om de informatie over de gebeurtenis <i>X</i> in te kapselen
+  </li>
+  <li>definieer  in klasse C een gebeurtenis van het type <i>EventHandler&lt;XEventArgs&gt;</i>.
+  </li>
+  <li>definieer  in klasse C een beschermde methode 
+  </li>
+</ul>
+
+<div class="highlight"><pre><span></span><code><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a><span class="k">protected</span><span class="w"> </span><span class="k">void</span><span class="w"> </span><span class="nf">OnXHandler</span><span class="p">(</span><span class="n">XEventArgs</span><span class="w"> </span><span class="n">e</span><span class="p">);</span>
+</code></pre></div>
+<p>die bedoeld is om de gebeurtenis X aan abonnees te &quot;publiceren&quot;.</p>
+<p>Laten we het volgende voorbeeld bekijken:</p>
+<ul>
+  <li>een klasse <i>Emetteur </i>kapselt een temperatuur in. Deze temperatuur wordt gemeten. Wanneer deze temperatuur een bepaalde drempel overschrijdt, moet er een gebeurtenis worden geactiveerd. We noemen deze gebeurtenis <i>TemperatureTropHaute</i>. De informatie over deze gebeurtenis wordt ingekapseld in een type <i>TemperatureTropHauteEventArgs.</i>
+  </li>
+  <li>Een klasse <i>Souscripteur </i>abonneert zich op de voorgaande gebeurtenis. Wanneer deze klasse op de hoogte wordt gesteld van de gebeurtenis, geeft ze een bericht weer op de console.
+  </li>
+  <li>Een consoleprogramma maakt een zender en twee abonnees aan. Het voert de temperaturen via het toetsenbord in en slaat deze op in een instantie <i>van het type Emetteur</i>. Als de temperatuur te hoog is, publiceert de instantie <i>Emetteur </i>de gebeurtenis <i>TemperatureTropHaute.</i>
+  </li>
+</ul>
+
+<p>Om te voldoen aan de aanbevolen methode voor gebeurtenisbeheer, definiëren we eerst het type <em>TemperatureTropHauteEventArgs</em> om de informatie over de gebeurtenis in te kapselen:</p>
+<div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-csharp">
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#0000ff">using</span> System;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#0000ff">namespace</span> Chap6 {</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#0000ff">public</span> <span style="color:#0000ff">class</span> <span style="color:#2b91af">TemperatureTropHauteEventArgs</span>:<span style="color:#2b91af">EventArgs</span> {</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        // temperatuur tijdens de gebeurtenis</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        <span style="color:#0000ff">public</span> <span style="color:#0000ff">decimal</span> Temperature { <span style="color:#0000ff">get</span>; <span style="color:#0000ff">set</span>; }</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        // fabrikanten</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        <span style="color:#0000ff">public</span> TemperatureTropHauteEventArgs() {</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        }</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        <span style="color:#0000ff">public</span> TemperatureTropHauteEventArgs(<span style="color:#0000ff">decimal</span> temperature) {</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">            Temperature = temperature;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        }</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    }</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">}</span></span>
+</code></pre></div>
+
+<ul>
+  <li>regel 6: de informatie die door de klasse <i>TemperatureTropHauteEventArgs </i>wordt ingekapseld, is de temperatuur die de gebeurtenis <i>TemperatureTropHaute</i> heeft veroorzaakt.
+  </li>
+</ul>
+
+<p>De klasse <em>Emetteur</em> is als volgt:</p>
+<div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-csharp">
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#0000ff">using</span> System;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#0000ff">namespace</span> Chap6 {</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#0000ff">public</span> <span style="color:#0000ff">class</span> <span style="color:#2b91af">Emetteur</span> {</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        <span style="color:#0000ff">static</span> <span style="color:#0000ff">decimal</span> SEUIL = 19;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        // gemeten temperatuur</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        <span style="color:#0000ff">private</span> <span style="color:#0000ff">decimal</span> temperature;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        // naam van de bron</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        <span style="color:#0000ff">public</span> <span style="color:#0000ff">string</span> Nom { <span style="color:#0000ff">get</span>; <span style="color:#0000ff">set</span>; }</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        // event gemeld</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        <span style="color:#0000ff">public</span> <span style="color:#0000ff">event</span> <span style="color:#2b91af">EventHandler</span>&lt;<span style="color:#2b91af">TemperatureTropHauteEventArgs</span>&gt; TemperatureTropHaute;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        // temperatuur uitlezen/schrijven</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        <span style="color:#0000ff">public</span> <span style="color:#0000ff">decimal</span> Temperature {</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">            <span style="color:#0000ff">get</span> {</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">                <span style="color:#0000ff">return</span> temperature;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">            }</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">            <span style="color:#0000ff">set</span> {</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">                temperature = <span style="color:#0000ff">value</span>;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">                <span style="color:#0000ff">if</span> (temperature &gt; SEUIL) {</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">                    // de gebeurtenis wordt aan de abonnees gemeld</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">                    OnTemperatureTropHaute(<span style="color:#0000ff">new</span> <span style="color:#2b91af">TemperatureTropHauteEventArgs</span>(temperature));</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">                }</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">            }</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        }</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        // melding van een gebeurtenis</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        <span style="color:#0000ff">protected</span> <span style="color:#0000ff">virtual</span> <span style="color:#0000ff">void</span> OnTemperatureTropHaute(<span style="color:#2b91af">TemperatureTropHauteEventArgs</span> evt) {</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">            // verzending van de gebeurtenis TemperatureTropHaute naar de abonnees</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">            TemperatureTropHaute(<span style="color:#0000ff">this</span>, evt);</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        }</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    }</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">}</span></span>
+</code></pre></div>
+
+<ul>
+  <li>regel 5: de temperatuurdrempel waarboven de gebeurtenis <i>TemperatureTropHaute </i>wordt gepubliceerd.
+  </li>
+  <li>regel 10: de zender heeft een naam om te worden geïdentificeerd
+  </li>
+  <li>regel 12: de gebeurtenis <i>TemperatureTropHaute</i>.
+  </li>
+  <li>regels 15-26: de methode <i>get </i>die de temperatuur weergeeft en de methode <i>set </i>die deze registreert. Het is de methode <i>set </i>die ervoor zorgt dat de gebeurtenis <i>TemperatureTropHaute</i> wordt gepubliceerd als de te registreren temperatuur de drempelwaarde van regel 5 overschrijdt. Deze methode zorgt ervoor dat de gebeurtenis wordt gepubliceerd via de methode <i>OnTemperatureTropHauteHandler </i>uit regel 29, door als parameter een object <i>TemperatureTropHauteEventArgs</i> door te geven waarin de temperatuur is opgeslagen die de drempelwaarde heeft overschreden.
+  </li>
+  <li>regels 29-32: de gebeurtenis <i>TemperatureTropHaute </i>wordt gepubliceerd met als eerste parameter de zender zelf en als tweede parameter het object <i>TemperatureTropHauteEventArgs </i>dat als parameter is ontvangen.
+  </li>
+</ul>
+
+<p>De klasse <em>Souscripteur</em> die zich op de gebeurtenis <em>TemperatureTropHaute</em> gaat abonneren, is als volgt:</p>
+<div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-csharp">
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#0000ff">using</span> System;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#0000ff">namespace</span> Chap6 {</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#0000ff">public</span> <span style="color:#0000ff">class</span> <span style="color:#2b91af">Souscripteur</span> {</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        // naam</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        <span style="color:#0000ff">public</span> <span style="color:#0000ff">string</span> Nom { <span style="color:#0000ff">get</span>; <span style="color:#0000ff">set</span>; }</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        // beheerder van de gebeurtenis TemperatureTropHaute</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        <span style="color:#0000ff">public</span> <span style="color:#0000ff">void</span> EvtTemperatureTropHaute(<span style="color:#0000ff">object</span> source, <span style="color:#2b91af">TemperatureTropHauteEventArgs</span> e) {</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">            // weergave op de bedieningsconsole</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">            <span style="color:#2b91af">Console</span>.WriteLine(<span style="color:#a31515">&quot;Souscripteur [{0}] : la source [{1}] a signalé une température trop haute : [{2}]&quot;</span>, Nom, ((<span style="color:#2b91af">Emetteur</span>)source).Nom, e.Temperature);</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        }</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    }</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">}</span></span>
+</code></pre></div>
+
+<ul>
+  <li>regel 6: elke abonnee wordt geïdentificeerd door een naam.
+  </li>
+  <li>regels 9-12: de methode die aan de gebeurtenis <i>TemperatureTropHaute</i> wordt gekoppeld. Deze heeft de handtekening van het type <i>delegate EventHandler&lt;TEventArgs&gt; </i>die een gebeurtenisbeheerder moet hebben. De methode geeft op de console het volgende weer: de naam van de abonnee die het bericht weergeeft, de naam van de verzender die de gebeurtenis heeft gemeld, de temperatuur die de gebeurtenis heeft geactiveerd.
+  </li>
+  <li>De inschrijving op de gebeurtenis <i>TemperatureTropHaute </i>van een object <i>Emetteur </i>vindt niet plaats in de klasse <i>Souscripteur</i>. Dit gebeurt door een externe klasse.
+  </li>
+</ul>
+
+<p>Het programma [Program.cs] koppelt al deze elementen aan elkaar:</p>
+<div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-csharp">
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#0000ff">using</span> System;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#0000ff">namespace</span> Chap6 {</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#0000ff">class</span> <span style="color:#2b91af">Program</span> {</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        <span style="color:#0000ff">static</span> <span style="color:#0000ff">void</span> Main(<span style="color:#0000ff">string</span>[] args) {</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">            // aanmaken van een gebeurtenisverzender</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">            <span style="color:#2b91af">Emetteur</span> e1 = <span style="color:#0000ff">new</span> <span style="color:#2b91af">Emetteur</span>() { Nom = <span style="color:#a31515">&quot;e&quot;</span> };</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">            // aanmaken van een tabel met 2 abonnees</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">            <span style="color:#2b91af">Souscripteur</span>[] souscripteurs = <span style="color:#0000ff">new</span> <span style="color:#2b91af">Souscripteur</span>[2];</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">            <span style="color:#0000ff">for</span> (<span style="color:#0000ff">int</span> i = 0; i &lt; souscripteurs.Length; i++) {</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">                // een abonnee aanmaken</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">                souscripteurs[i] = <span style="color:#0000ff">new</span> <span style="color:#2b91af">Souscripteur</span>() { Nom = <span style="color:#a31515">&quot;s&quot;</span> + i };</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">                // de abonnee wordt aangemeld voor de gebeurtenis TemperatureTropHaute van e1</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">                e1.TemperatureTropHaute += souscripteurs[i].EvtTemperatureTropHaute;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">            }</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">            // de temperaturen worden via het toetsenbord ingevoerd</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">            <span style="color:#0000ff">decimal</span> temperature;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">            <span style="color:#2b91af">Console</span>.Write(<span style="color:#a31515">&quot;Température (rien pour arrêter) : &quot;</span>);</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">            <span style="color:#0000ff">string</span> saisie = <span style="color:#2b91af">Console</span>.ReadLine().Trim();</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">            // zolang de ingevoerde regel niet leeg is</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">            <span style="color:#0000ff">while</span> (saisie != <span style="color:#a31515">&quot;&quot;</span>) {</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">                // is de invoer een decimaal getal?</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">                <span style="color:#0000ff">if</span> (<span style="color:#0000ff">decimal</span>.TryParse(saisie, <span style="color:#0000ff">out</span> temperature)) {</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">                    // juiste temperatuur – deze wordt opgeslagen</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">                    e1.Temperature = temperature;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">                } <span style="color:#0000ff">else</span> {</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">                    // er wordt een foutmelding gegeven</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">                    <span style="color:#2b91af">Console</span>.WriteLine(<span style="color:#a31515">&quot;Température incorrecte&quot;</span>);</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">                }</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">                // nieuwe invoer</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">                <span style="color:#2b91af">Console</span>.Write(<span style="color:#a31515">&quot;Température (rien pour arrêter) : &quot;</span>);</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">                saisie = <span style="color:#2b91af">Console</span>.ReadLine().Trim();</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">            }//while</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        }</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    }</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">}</span></span>
+</code></pre></div>
+
+<ul>
+  <li>regel 6: aanmaken van de zender
+  </li>
+  <li>regels 8-14: aanmaken van twee abonnees die worden geabonneerd op de gebeurtenis <i>TemperatureTropHaute </i>van de zender.
+  </li>
+  <li>regels 20-32: lus voor het invoeren van temperaturen via het toetsenbord
+  </li>
+  <li>regel 24: als de ingevoerde temperatuur correct is, wordt deze doorgegeven aan het object <i>Emetteur </i>e1, dat de gebeurtenis <i>TemperatureTropHaute</i> activeert als de temperatuur hoger is dan 19 °C.
+  </li>
+</ul>
+
+<p>De resultaten van de uitvoering zijn als volgt:</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-14-1">1</a></span>
+<span class="normal"><a href="#__codelineno-14-2">2</a></span>
+<span class="normal"><a href="#__codelineno-14-3">3</a></span>
+<span class="normal"><a href="#__codelineno-14-4">4</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-14-1" name="__codelineno-14-1"></a>Température (rien pour arrêter) : 17
+<a id="__codelineno-14-2" name="__codelineno-14-2"></a>Température (rien pour arrêter) : 21
+<a id="__codelineno-14-3" name="__codelineno-14-3"></a>Souscripteur [s0] : la source [e] a signalé une température trop haute : [21]
+<a id="__codelineno-14-4" name="__codelineno-14-4"></a>Souscripteur [s1] : la source [e] a signalé une température trop haute : [21]
+</code></pre></div></td></tr></table></div>
+
+
+
+
+
+
+
+
+
+  
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner">
+
+      <div>
+        <a href="https://stahe.github.io" target="_blank">
+          https://stahe.github.io
+        </a>
+        <br>
+        Deze cursus-tutorial, geschreven door <strong>Serge Tahé</strong>, wordt aan het publiek ter beschikking gesteld volgens de voorwaarden van de
+        <em>Creative Commons-licentie Naamsvermelding – Geen commercieel gebruik –
+        Gelijk delen 3.0 ongewijzigd</em>.
+
+      </div>
+
+    </div>
+  </div>
+
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": ".", "features": ["navigation.sections", "navigation.indexes", "navigation.expand", "toc.integrate", "navigation.top"], "search": "assets/javascripts/workers/search.7a47a382.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="assets/javascripts/bundle.e71a0d61.min.js"></script>
+      
+        <script src="javascripts/focus.js"></script>
+      
+    
+  </body>
+</html>
